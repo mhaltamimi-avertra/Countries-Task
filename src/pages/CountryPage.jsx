@@ -1,9 +1,31 @@
-import { useParams, Link } from "react-router-dom";
-import useCountry from "../hooks/useCountry";
+import { useEffect } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import useCountryStore from "../store/countryStore.jsx";
+
+// --- old CountryPage (useCountry hook) ---
+// import { useParams, Link } from "react-router-dom";
+// import useCountry from "../hooks/useCountry";
+//
+// const CountryPage = () => {
+//   const { code } = useParams();
+//   const { country, loading, error } = useCountry(code);
+//
+//   if (loading) return <p>Loading...</p>;
+//   if (error) return <p>Error: {error}</p>;
+//   if (!country) return null;
 
 const CountryPage = () => {
   const { code } = useParams();
-  const { country, loading, error } = useCountry(code);
+  const navigate = useNavigate();
+
+  const country = useCountryStore((s) => s.getCountry(code));
+  const loading = useCountryStore((s) => s.loading);
+  const error = useCountryStore((s) => s.error);
+  const fetchCountry = useCountryStore((s) => s.fetchCountry);
+
+  useEffect(() => {
+    fetchCountry(code);
+  }, [code, fetchCountry]);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>Error: {error}</p>;
@@ -27,7 +49,7 @@ const CountryPage = () => {
 
   const topLevelDomain = country.tlds[0] ?? "N/A";
 
-  const currencies = country.currencies[0].name ?? "N/A";
+  const currencies = country.currencies[0]?.name ?? "N/A";
 
   const languages = country.languages.map((lang) => lang.name).join(", ");
 
@@ -35,11 +57,11 @@ const CountryPage = () => {
 
   return (
     <div className='px-8 py-8'>
-      <Link
-        to='/'
-        className='inline-flex items-center gap-2 px-6 py-2 mb-8 text-sm bg-white rounded shadow dark:bg-gray-800 dark:text-white'>
+      <button
+        onClick={() => navigate(-1)}
+        className='inline-flex items-center gap-2 px-6 py-2 mb-8 text-sm bg-white rounded shadow cursor-pointer dark:bg-gray-800 dark:text-white'>
         ← Back
-      </Link>
+      </button>
       <div className='flex flex-col gap-12 lg:flex-row lg:items-center'>
         <div className='lg:w-1/2'>
           <img
