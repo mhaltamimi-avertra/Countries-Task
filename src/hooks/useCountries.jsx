@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_KEY = "rc_live_bdfe367c5bca47b284af9d7ec71cd3c6";
+const API_KEY = "rc_live_b354a3bdcdd540fa820ce49de17eaf29";
 const API_URL = "https://api.restcountries.com/countries/v5";
 
 const useCountries = (search = "", region = "") => {
