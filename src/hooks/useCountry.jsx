@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 const API_URL = "https://api.restcountries.com/countries/v5/codes.alpha_3/";
-const API_KEY = "rc_live_bdfe367c5bca47b284af9d7ec71cd3c6";
+const API_KEY = "rc_live_b354a3bdcdd540fa820ce49de17eaf29";
 
 const useCountry = (code) => {
   const [loading, setLoading] = useState(false);
